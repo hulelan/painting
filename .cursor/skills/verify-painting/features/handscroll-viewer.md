@@ -12,7 +12,7 @@ The default page (`/`, `index.html`, painting `qianli`) is a full-height handscr
 ## How to get to it (user POV)
 
 1. From a cold browser: open `/` on the launched origin (or from the cabinet, click the 千里江山圖 cell — see cabinet.md).
-2. Wait until the silk is visible inside `#window` and the right-hand `#panel` shows zoom stops.
+2. Wait until the silk is visible inside `#window` and the bar under the map (`#panel`) shows zoom stops.
 3. To travel: grab the right roll and pull right, or scroll/wheel over the painting. Do not click-drag the silk itself at Pane — that frames a Detail zoom.
 
 ## Driving it with control

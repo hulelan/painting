@@ -15,3 +15,4 @@ assets/paintings/_unsorted/*.JPG
 
 # wrangler login state and build cache
 .wrangler/
+_phone.html

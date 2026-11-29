@@ -12,7 +12,7 @@
 
 ## How to get to it (user POV)
 
-Open `/`. The control is the small bordered button in `#corner` next to `#back`. Click it to walk 中 → EN → pictograms → 中 from the *next-stop* labels (starting from pictograms, the first thing you see on the button is `中`).
+Open `/`. The control is the small bordered button at the right of the header row (`#hdr`), with `#back` at the left. Click it to walk 中 → EN → pictograms → 中 from the *next-stop* labels (starting from pictograms, the first thing you see on the button is `中`).
 
 ## Driving it with control
 

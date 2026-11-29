@@ -51,6 +51,7 @@ window.PAINTINGS = {
       museum:{zh:'故宫博物院', en:'The Palace Museum, Beijing'},
       dir:'assets/scroll', tiles:'assets/scroll/tiles/', strip:'assets/fold/strip.jpg',
       data:['episodes','details','roads'],
+      cm:[1191.5, 51.5], form:'handscroll',   /* the silk itself, Palace Museum record */
       w:41783, h:1673 },
 
     /* The Nelson-Atkins show, Legendary Landscapes: Sublime Visions from

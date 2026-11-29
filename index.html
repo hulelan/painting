@@ -27,6 +27,11 @@ html,body{height:100%;margin:0;background:var(--room);overflow:hidden;
    in the same place on all of them, and the empty desk falls below -- which is
    where the empty part of a table is anyway. measure() sets the offset. */
 #desk{position:absolute;left:50%;transform:translateX(-50%);z-index:2}
+/* the mounting silk above and below the painting; the rolls run its full height */
+.band{position:absolute;left:0;right:0;height:var(--band,0px);background:#cfc6ad;z-index:1}
+.band.top{top:calc(-1 * var(--band,0px))}
+.band.bottom{bottom:calc(-1 * var(--band,0px))}
+body.vert .band{display:none}
 #window{position:absolute;overflow:hidden;background:#0e0c0a;cursor:crosshair;
   box-shadow:0 30px 80px rgba(0,0,0,.75), 0 0 0 1px rgba(217,180,90,.10)}
 #window.panning{cursor:grabbing}
@@ -46,7 +51,7 @@ html,body{height:100%;margin:0;background:var(--room);overflow:hidden;
   background-position:0 0, var(--sheenX,0%) 0}
 
 /* rolls: geometric, and the thing you drag to unroll */
-.roll{position:absolute;top:0;height:100%;z-index:6;cursor:grab;transition:opacity .25s}
+.roll{position:absolute;top:calc(-1 * var(--band,0px));height:calc(100% + 2*var(--band,0px));z-index:6;cursor:grab;transition:opacity .25s}
 .roll.pulling{cursor:grabbing}
 .roll .body{position:absolute;inset:0;
   background:#1a160f}                       /* D "blade": flat, no modelling */
@@ -109,6 +114,8 @@ body[class*="bg-"] #card .k{color:var(--th-ink)}
 body[class*="bg-"] #card .n{color:var(--th-muted)}
 body[class*="bg-"] #card .c{color:var(--th-muted)}
 body[class*="bg-"] #loc{background:var(--th-bg2);border-color:var(--th-line)}
+body[class*="bg-"] #hdr{background:linear-gradient(180deg,var(--th-bg),transparent)}
+body[class*="bg-"] #under{background:linear-gradient(0deg,var(--th-bg) 70%,transparent)}
 body[class*="bg-"] #locBox{border-color:var(--th-accent);
   box-shadow:0 0 0 9999px rgba(120,104,78,.22)}
 body[class*="bg-"] #bleed{background:var(--th-bg)}
@@ -119,7 +126,6 @@ body[class*="bg-"] #roads .line{stroke:#3b3428}
 body[class*="bg-"] #fold .row{border-color:var(--th-line);
   box-shadow:0 5px 16px var(--th-shadow)}
 body[class*="bg-"] #marquee,body[class*="bg-"] #kept{border-color:var(--th-ink)}
-body[class*="bg-"] body.topbar #panel{background:var(--th-bg)}
 
 body.bg-paper{ --th-bg:#efe9dc; --th-bg2:#f6f1e7; --th-ink:#4a463c; --th-muted:#8a8375;
   --th-accent:#b6412e; --th-line:rgba(90,80,60,.20); --th-roll:#d6cbb4;
@@ -155,8 +161,8 @@ body.icons .persp .ico{width:30px;height:22px}
 .ico{fill:none;stroke:currentColor;stroke-width:1.6;
   stroke-linecap:square;stroke-linejoin:miter;vector-effect:non-scaling-stroke}
 .ico .f{fill:currentColor;stroke:none}
-body.topbar.icons .stop .lb{margin-top:3px}
-body.topbar.icons .ico{width:22px;height:22px}
+body.icons .stop .lb{margin-top:3px}
+body.icons .ico{width:22px;height:22px}
 #marks{position:absolute;inset:0;z-index:7;pointer-events:none;display:none}
 /* roads draw themselves as you arrive — see drawIn() */
 /* write mode: a tap on the painting places a colophon, a drag frames one */
@@ -164,7 +170,7 @@ body.writing #window{cursor:crosshair}
 body.writing #marquee{border-color:rgba(233,209,150,.9)}
 /* the mounting silk after the painting, and every colophon on it: one canvas */
 #silk{position:absolute;inset:0;z-index:2;pointer-events:none;display:none}
-#editor{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:70;
+#editor{position:fixed;left:50%;bottom:calc(var(--under,120px) + 12px);transform:translateX(-50%);z-index:70;
   width:min(420px,90vw);display:none;background:rgba(20,17,12,.96);
   border:1px solid #4a4030;border-radius:4px;padding:12px}
 #editor.on{display:block}
@@ -186,7 +192,7 @@ body.writing #marquee{border-color:rgba(233,209,150,.9)}
 #editor button.ok{background:#4a3f1e;border-color:#7a6530;color:#f3e6c2}
 #editor button.del:hover{background:#4a221c;border-color:#7d3a2e;color:#f3d0c6}
 /* the colophons, read in the order the scroll unrolls */
-#script{position:fixed;right:22px;top:96px;bottom:26px;width:min(320px,42vw);z-index:60;
+#script{position:fixed;right:22px;top:70px;bottom:calc(var(--under,120px) + 12px);width:min(320px,42vw);z-index:60;
   display:none;overflow-y:auto;background:rgba(18,15,11,.95);border:1px solid #3a3327;
   border-radius:3px;padding:8px}
 #script.on{display:block}
@@ -208,7 +214,7 @@ body.writing #marquee{border-color:rgba(233,209,150,.9)}
 #script .empty{padding:14px;font-size:12px;color:#6f6552;text-align:center}
 #scriptCount{margin-left:6px;font-size:10px;color:#6f6552}
 body.icons #scriptCount{display:none}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;
+#toast{position:fixed;left:50%;bottom:calc(var(--under,120px) + 10px);transform:translateX(-50%);z-index:80;
   background:rgba(20,17,12,.95);border:1px solid #4a4030;border-radius:3px;
   padding:8px 14px;font-size:12px;color:#d8c9a4;opacity:0;transition:opacity .3s;
   pointer-events:none;max-width:86vw;text-align:center}
@@ -247,8 +253,6 @@ body.vert #rail img{display:block}
   letter-spacing:.2px; text-wrap:balance;
 }
 :lang(en) #credit{ letter-spacing:0; text-wrap:pretty }
-/* the corner title is the worst case: longest string, narrowest column */
-:lang(en) #title{ max-width:min(46vw,380px); line-height:1.45 }
 /* and the cells were sized for five characters, not fifty */
 :lang(en) .cell{ min-height:118px }
 :lang(en) .cell .name{ font-size:14.5px; line-height:1.35 }
@@ -283,7 +287,7 @@ body.shotopen .shot:not(.on) img{opacity:.12}
 body[class*="bg-"] .shotdot{border-color:rgba(40,110,95,.9);background:rgba(255,255,255,.55)}
 body[class*="bg-"] .shotdot::after{background:rgba(30,90,78,.95)}
 .persp.half .box::after{transform:scale(.55)}
-#shotbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:70;
+#shotbar{position:fixed;left:50%;bottom:calc(var(--under,120px) + 12px);transform:translateX(-50%);z-index:70;
   display:none;align-items:center;gap:12px;background:rgba(20,17,12,.95);
   border:1px solid #4a4030;border-radius:4px;padding:9px 12px;max-width:92vw}
 #shotbar.on{display:flex}
@@ -355,37 +359,52 @@ body.icons #shotCount{display:none}
 #fold .row .seg{position:absolute;top:5px;right:8px;font-size:10px;letter-spacing:2px;
   color:rgba(231,221,201,.7);text-shadow:0 1px 4px rgba(0,0,0,.9);pointer-events:none}
 
-/* ---------------- locator ---------------- */
-#loc{position:fixed;left:50%;transform:translateX(-50%);bottom:34px;z-index:14;
-  display:none;line-height:0;border:1px solid rgba(217,180,90,.24);cursor:pointer;
+/* ---------------- under the stage: map, then the bar ---------------- */
+/* The locator used to be an overlay; now the whole scroll sits under the stage
+   all the time, with the window outlined on it, and the controls beneath that
+   in one row. Both are in normal flow at the foot of the room, and --under is
+   their height so the stage and the fixed panels can keep clear of them. */
+#under{position:fixed;left:0;right:0;bottom:0;z-index:16;display:flex;flex-direction:column;
+  align-items:center;gap:6px;padding:6px 14px calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(0deg,rgba(10,8,6,.96) 70%,transparent)}
+#mapwrap{display:flex;flex-direction:column;gap:5px;max-width:100%}
+#mapwrap.hidden{visibility:hidden}
+#maprow{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.5px;
+  color:#9c9178;white-space:nowrap}
+#maprow #where{color:#d9caa4;overflow:hidden;text-overflow:ellipsis}
+#loc{position:relative;line-height:0;border:1px solid rgba(217,180,90,.24);cursor:pointer;
   background:#0e0c0a;touch-action:none;overflow:hidden}   /* clips locBox's scrim */
-#loc img{display:block;width:100%;height:auto;pointer-events:none}
+#loc img{display:block;width:100%;height:100%;pointer-events:none}
 #locBox{position:absolute;top:0;bottom:0;border:2px solid var(--warm);
   box-shadow:0 0 0 9999px rgba(10,8,6,.5), 0 0 12px rgba(217,180,90,.45);pointer-events:none}
-
-/* ---------------- right-hand panel ---------------- */
-#panel{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:16;
-  width:158px;opacity:.92;transition:opacity .35s ease}
-#panel:hover{opacity:1}
-.sect{margin-bottom:28px}
-.sect h2{margin:0 0 10px;font-size:11px;font-weight:500;letter-spacing:4px;
+#bar{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;max-width:1360px}
+#panel{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 auto;
+  overflow-x:auto;scrollbar-width:none;white-space:nowrap;padding:4px 2px}
+#panel::-webkit-scrollbar{display:none}
+#arrows{display:flex;gap:8px;flex:0 0 auto}
+#arrows button{font:inherit;font-size:17px;line-height:1;width:46px;height:38px;cursor:pointer;
+  background:none;color:#cbbd9c;border:1px solid var(--line);transition:color .3s,border-color .3s}
+#arrows button:hover{color:#efe3c6;border-color:rgba(217,180,90,.5)}
+body.vert #under #mapwrap, body.vert #arrows{display:none}
+/* ---------------- the bar's controls ---------------- */
+.sect{margin:0;display:flex;align-items:center;gap:9px;flex:0 0 auto}
+.sect h2{margin:0;font-size:9px;font-weight:500;letter-spacing:2px;
   text-transform:uppercase;color:#9c9178}
-
-#track{position:relative;height:38px;margin:0 22px 0 8px}
-#track .line{position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(217,180,90,.4)}
+#track{position:relative;width:150px;height:30px;margin:0 8px}
+#track .line{position:absolute;left:0;right:0;top:6px;height:1px;background:rgba(217,180,90,.4)}
 .stop{position:absolute;top:0;transform:translateX(-50%);cursor:pointer;text-align:center}
-.stop .dot{width:9px;height:9px;margin:5px auto 0;border-radius:50%;
+.stop .dot{width:8px;height:8px;margin:2px auto 0;border-radius:50%;
   border:1px solid rgba(217,180,90,.8);background:#0c0a08;
   transition:background .3s, box-shadow .3s, transform .3s}
-.stop .lb{margin-top:7px;font-size:11px;letter-spacing:1px;color:#a39a82;white-space:nowrap;
+.stop .lb{margin-top:4px;font-size:10px;letter-spacing:0;color:#a39a82;white-space:nowrap;
   transition:color .3s}
 .stop:hover .dot{background:rgba(217,180,90,.45)}
 .stop:hover .lb{color:#cbbd9c}
 .stop.on .dot{background:var(--warm);box-shadow:0 0 10px rgba(217,180,90,.75);transform:scale(1.18)}
 .stop.on .lb{color:#f0e6cd}
 
-.persp{display:flex;align-items:center;gap:9px;padding:5px 0;cursor:pointer;
-  font-size:12px;letter-spacing:2px;color:#b3a88e;transition:color .3s}
+.persp{display:flex;align-items:center;gap:6px;padding:0;cursor:pointer;
+  font-size:11px;letter-spacing:1px;color:#b3a88e;transition:color .3s}
 .persp:hover{color:#e6dabb}
 .persp .box{width:12px;height:12px;border:1px solid rgba(217,180,90,.75);
   display:flex;align-items:center;justify-content:center;flex:0 0 auto;
@@ -396,62 +415,41 @@ body.icons #shotCount{display:none}
 .persp.on .box{border-color:rgba(217,180,90,.95)}
 .persp.on .box::after{transform:scale(1)}
 
-/* corner: the two controls in a row, the title beneath them and aligned to
-   their right edge, so the whole block reads as one piece of chrome. */
-#corner{position:fixed;right:22px;top:18px;z-index:17;display:flex;
-  flex-direction:column;align-items:flex-end;gap:9px}
-#corner .btns{display:flex;align-items:center;gap:8px}
-#lang,#back{font-size:11px;letter-spacing:3px;color:#a39a82;cursor:pointer;
-  border:1px solid var(--line);padding:5px 9px;text-decoration:none;
-  display:inline-flex;align-items:center;justify-content:center;
+/* header: the way back, the painting's name, the language -- one row */
+#hdr{position:fixed;left:0;right:0;top:0;z-index:17;display:flex;align-items:center;
+  justify-content:space-between;gap:10px 18px;padding:10px 16px;min-height:56px;
+  background:linear-gradient(180deg,rgba(10,8,6,.96),rgba(10,8,6,.80) 80%,transparent)}
+#lang,#back{font-size:12px;letter-spacing:2px;color:#a39a82;cursor:pointer;
+  border:1px solid var(--line);padding:0 11px;height:34px;text-decoration:none;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
   transition:color .3s, border-color .3s}
 #lang:hover,#back:hover{color:#efe3c6;border-color:rgba(217,180,90,.5)}
+#back{letter-spacing:1px;border-color:transparent;padding-left:0}
+#back .chev{font-size:17px;line-height:1}
 /* third stop on the toggle: the button becomes a picture of pictures */
-#lang.asIcon{width:30px;height:26px;padding:0;letter-spacing:0}
+#lang.asIcon{width:36px;padding:0;letter-spacing:0}
 #lang.asIcon .ico{display:block;width:14px;height:14px}
-/* a bare chevron: unmistakable, and it stops competing with the painting */
-#back{font-size:15px;letter-spacing:0;line-height:1;width:30px;height:26px;padding:0}
-#title{font-size:12px;letter-spacing:3px;color:#8d8270;pointer-events:none;
-  max-width:34vw;text-align:right}
-
-/* top-bar chrome: used on narrow screens, and in Wide mode at any width,
-   so the painting can have the full breadth of the display */
-body.topbar #panel{position:fixed;left:0;right:0;top:0;bottom:auto;width:auto;transform:none;
-  display:flex;align-items:center;gap:12px;padding:7px 10px;opacity:1;z-index:18;
-  background:linear-gradient(180deg,rgba(10,8,6,.97),rgba(10,8,6,.88));
-  border-bottom:1px solid var(--line);
-  overflow-x:auto;scrollbar-width:none;white-space:nowrap}
-body.topbar #panel::-webkit-scrollbar{display:none}
-body.topbar .sect{margin:0;display:flex;align-items:center;gap:9px;flex:0 0 auto}
-body.topbar .sect h2{margin:0;font-size:9px;letter-spacing:2px}
-body.topbar #track{width:150px;height:30px;margin:0 2px}
-body.topbar #track .line{top:6px}
-body.topbar .stop .dot{margin-top:2px;width:8px;height:8px}
-body.topbar .stop .lb{margin-top:4px;font-size:9px;letter-spacing:0}
-body.topbar .persp{padding:0;font-size:11px;letter-spacing:1px;gap:6px}
-body.topbar .persp .box{width:11px;height:11px}
-body.topbar #corner{right:10px;top:auto;bottom:9px;flex-direction:row;
-  align-items:center;gap:10px}
-/* On a phone the corner has room for the two buttons and nothing else, so the
-   caption goes to the foot of the screen -- still there, out of the painting's
-   way. It says more there than it did in the corner: the museum too. */
-body.topbar #title{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;
-  max-width:none;text-align:center;padding:6px 12px calc(6px + env(safe-area-inset-bottom));
-  background:linear-gradient(0deg,rgba(10,8,6,.95),rgba(10,8,6,.78) 70%,transparent);
-  font-size:11px;letter-spacing:2px;color:#a39a82;line-height:1.5}
-body[class*="bg-"].topbar #title{color:var(--th-muted);
-  background:linear-gradient(0deg,var(--th-bg),transparent)}
+#title{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;
+  justify-content:center;gap:2px 14px;text-align:center;pointer-events:none}
+#title .zh{font-size:20px;letter-spacing:.12em;color:#efe3c6;font-weight:500;white-space:nowrap}
+#title .sub{font-size:13px;font-style:italic;color:#c9bda3;letter-spacing:.2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 #title .mus{display:none}
-body.topbar #title .mus{display:block;font-size:10px;color:#6b6151;letter-spacing:1px}
-body.topbar #loc{top:60px;bottom:auto}
 @media(max-width:760px){
-  #corner{right:10px;top:10px;gap:6px}
+  .sect h2{display:none}
+  #under{padding-left:10px;padding-right:10px}
+  #hdr{padding:8px 10px;gap:6px 10px;min-height:50px}
+  #title .zh{font-size:17px}
+  #title .sub{font-size:11px}
+  #back .bk{display:none}
 }
+
 </style>
 </head>
 <body>
 <div id="room">
   <div id="desk">
+    <div class="band top" aria-hidden="true"></div>
     <div class="roll" id="rollL"><div class="body"></div></div>
     <div id="window">
       <div id="rail"></div>
@@ -467,12 +465,17 @@ body.topbar #loc{top:60px;bottom:auto}
       <div id="bleed"></div>
     </div>
     <div class="roll" id="rollR"><div class="body"></div></div>
+    <div class="band bottom" aria-hidden="true"></div>
   </div>
   <div id="fold"></div>
 </div>
 
-<div id="loc"><img src="assets/nav/strip.jpg" alt=""><div id="locBox"></div></div>
-
+<div id="under">
+<div id="mapwrap">
+  <div id="maprow"><span class="end">卷尾 end</span><span id="where"></span><span class="start">卷首 start</span></div>
+  <div id="loc"><img src="assets/nav/strip.jpg" alt=""><div id="locBox"></div></div>
+</div>
+<div id="bar">
 <div id="panel">
   <div class="sect zoomsect">
     <h2 id="hZoom">Zoom</h2>
@@ -487,14 +490,18 @@ body.topbar #loc{top:60px;bottom:auto}
   <div class="persp" data-t="shots"><span class="box"></span><span class="lb"></span><span id="shotCount"></span></div>
   </div>
 </div>
-
-<div id="corner">
-  <div class="btns">
-    <a id="back" href="cabinet.html" title="Return to Cabinet" aria-label="Return to Cabinet">&lsaquo;</a>
-    <div id="lang">中</div>
-  </div>
-  <div id="title"></div>
+<div id="arrows">
+  <button id="arL" type="button">←</button>
+  <button id="arR" type="button">→</button>
 </div>
+</div>
+</div>
+
+<header id="hdr">
+  <a id="back" href="cabinet.html" title="Return to Cabinet" aria-label="Return to Cabinet"><span class="chev">&lsaquo;</span><span class="bk"></span></a>
+  <div id="title"></div>
+  <div id="lang">中</div>
+</header>
 
 <div id="shotbar">
   <button class="pv">‹</button>
@@ -521,12 +528,12 @@ body.topbar #loc{top:60px;bottom:auto}
      its data files are still ten minutes stale -- which is how the Whole view
      kept painting the wrong scroll after the fix had shipped. The build stamp
      makes each deploy a new URL. tools/stamp_build.py rewrites it. -->
-<script>window.BUILD='dbeae7e';</script>
-<link rel="preload" as="script" href="assets/data/paintings.js?b=dbeae7e">
-<link rel="preload" as="script" href="assets/scroll/manifest.js?b=dbeae7e">
-<link rel="preload" as="script" href="assets/data/roads.js?b=dbeae7e">
+<script>window.BUILD='4aaa675';</script>
+<link rel="preload" as="script" href="assets/data/paintings.js?b=4aaa675">
+<link rel="preload" as="script" href="assets/scroll/manifest.js?b=4aaa675">
+<link rel="preload" as="script" href="assets/data/roads.js?b=4aaa675">
 <link rel="preload" as="image" href="assets/scroll/tiles/tile-20.jpg">
-<script src="assets/data/paintings.js?b=dbeae7e"></script>
+<script src="assets/data/paintings.js?b=4aaa675"></script>
 <script>
 /* Which scroll. ?p=<slug> picks one from the register; the annotation files
    are per-painting, so they are written in here rather than fixed in the page.
@@ -625,7 +632,12 @@ if(!UI_NEXT[ui]) ui='en';
 let lang = ui==='ico' ? (localStorage.getItem('ccp_lang')||'en') : ui;
 const t=k=>I18N[lang][k];
 
-let mode='pane', showLoc=false, showMarks=false, showRoads=true, customUsed=false;
+let mode='pane', showLoc=true, showMarks=false, showRoads=false, customUsed=false;
+// the painting's real length, so the map can say how far in you are
+const LEN_CM = (window.PAINTING && (PAINTING.cm ? PAINTING.cm[0] : PAINTING.inches ? PAINTING.inches[0]*2.54 : 0)) || 0;
+const ARM_CM = 90;                           // what the window shows at arrival, roughly an arm's length
+// the map is the same strip the Whole view folds; qianli keeps its lighter one
+if(window.PAINTING && PAINTING.strip && PAINTING.slug!=='qianli') loc.querySelector('img').src=PAINTING.strip;
 const ROADS=(window.ROADS&&window.ROADS.paths)||[];
 // things.js -- 207 objects catalogued by a model -- is no longer loaded. Two
 // independent annotation passes agreed with it on barely half the contested
@@ -743,30 +755,42 @@ const nativeZ=()=>Math.max(1.4, Math.min(3.2, 1/scale));
 const MINZ=1.25;                                  // lower reasonable bound
 const visW=()=>apW/(scale*Z), visH=()=>apH/(scale*Z);
 
+let HDR=56, UNDER=120, BAND=0;
+function chrome(){                              // what the header and the foot take
+  const narrow=innerWidth<=760;
+  HDR = $('hdr').offsetHeight || (narrow?50:56);
+  UNDER = $('under').offsetHeight || 120;
+  document.documentElement.style.setProperty('--under', UNDER+'px');
+  // the map: a fixed-ish height, its width from the scroll's own proportions
+  // On a phone a 25:1 strip at true proportion would be 15px tall, so there
+  // the map takes the full width and the strip is stretched to a readable
+  // height; a map is for finding your place, not for looking at.
+  const avail=Math.min(innerWidth-(narrow?20:28),1360), aspect=L/PH;
+  const h=Math.max(narrow?30:36,Math.min(narrow?44:64, avail/aspect));
+  const w=Math.min(avail, Math.round(h*aspect));
+  loc.style.height=h+'px'; loc.style.width=w+'px';
+  $('mapwrap').style.width=w+'px';
+  BAND = VERT ? 0 : Math.round(Math.max(10, Math.min(30, innerHeight*0.03)));
+  desk.style.setProperty('--band', BAND+'px');
+}
 function measure(){
   const vw=innerWidth, vh=innerHeight;
   const narrow=vw<=760;
-  document.body.classList.toggle('topbar', narrow || mode==='wide');
+  chrome();
+  // the stage is what is left between the header and the map, less the silk
+  apH=Math.max(220, vh-HDR-UNDER-2*BAND-(narrow?14:22));
   if(mode==='wide'){                          // full breadth of whatever you're on
-    apH=Math.min(vh*0.88, vh-108);
     apW=vw-14;
   } else {
-    apH=Math.min(vh*(narrow?0.74:0.80), vh-(narrow?112:96));
-    apW = VERT ? Math.round(apH*Math.min(1, (L/PH)*1.9)) : apH;
-    const maxW=vw-(narrow?14:250);
+    // a handscroll opens to about an arm's length; a hanging scroll fits its width
+    const arm = LEN_CM ? (ARM_CM/LEN_CM)*(L/PH) : 1.75;
+    apW = VERT ? Math.round(apH*Math.min(1, (L/PH)*1.9)) : Math.round(apH*arm);
+    // leave room for the two rolls at their fattest (see rmax below)
+    const maxW=vw-(narrow?14:Math.round(apH*0.36)+24);
     if(apW>maxW) apW=Math.max(160,maxW);
   }
-  // The panel is a fixed column on the right, and the desk is centred in the
-  // whole viewport -- so reserving width for the panel put half that reserve on
-  // the left, where nothing needed it, and the painting ran under the buttons by
-  // the other half. Centre the desk in what is left instead of in everything.
-  {
-    const reserve = (narrow || mode==='wide') ? 0 : 200;   // panel column + gutter
-    desk.style.left = 'calc(50% - ' + Math.round(reserve/2) + 'px)';
-    // clear of the corner title on a wide screen, clear of the top bar on a
-    // narrow one, and the same on every painting
-    desk.style.top = (narrow ? 60 : (mode==='wide' ? 62 : 78)) + 'px';
-  }
+  desk.style.left='50%';
+  desk.style.top=(HDR+BAND+(narrow?6:10))+'px';
   // horizontal: fit the height and let the scroll run off to the left.
   // vertical: fit the width and let it run off the bottom.
   scale = VERT ? apW/L : apH/PH;
@@ -783,9 +807,8 @@ function measure(){
   desk.style.width=apW+'px'; desk.style.height=apH+'px';
   win.style.width=apW+'px'; win.style.height=apH+'px';
   core=apH*0.030;
-  const maxLen=(L-visW())*scale, rmax=apH*0.15;
+  const maxLen=(L-visW())*scale, rmax=apH*0.09;
   thick=Math.PI*(rmax*rmax-core*core)/Math.max(1,maxLen);
-  loc.style.width=Math.min(vw*(narrow?0.94:0.60),740)+'px';
   layoutFold(); clamp(); render();
 }
 const rollRadius=len=>Math.sqrt(core*core+thick*Math.max(0,len)*scale/Math.PI);
@@ -804,8 +827,9 @@ function clamp(){
 
 function layoutFold(){
   const narrow=innerWidth<=760;
-  const availW=Math.min(innerWidth-(narrow?14:250),1360);
-  const availH=innerHeight-(narrow?(showLoc?176:112):(showLoc?130:88));
+  const availW=Math.min(innerWidth-(narrow?14:40),1360);
+  const availH=innerHeight-HDR-UNDER-24;
+  foldEl.style.top=(HDR+(innerHeight-HDR-UNDER)/2)+'px';
   const N=Math.max(2,Math.min(9,Math.round(Math.sqrt(availH*CR/(availW*PH)))));
   const gap=8, seg=CR/N;
   let rowW=availW, rowH=rowW*PH/seg;
@@ -895,9 +919,20 @@ function renderKept(sE){
   keptEl.style.left=(kept.x*sE+TX)+'px'; keptEl.style.top=(kept.y*sE+TY)+'px';
   keptEl.style.width=(kept.w*sE)+'px';   keptEl.style.height=(kept.h*sE)+'px';
 }
+function mapText(){
+  if(!LEN_CM) return '';
+  const cmPx=LEN_CM/L;
+  const into=Math.max(0,Math.min(LEN_CM,(CR-x0)*cmPx));
+  const m=v=>(v/100).toFixed(1).replace(/\.0$/,'');
+  if(x0<0) return lang==='en' ? 'Past the painting · the mounting silk' : '已出画幅 · 卷後裱绫';
+  const hint = x0<=1 ? (lang==='en'?'卷末 the end · → rolls back':'卷末 · → 卷回')
+                     : (lang==='en'?'向左展卷 unroll leftward':'向左展卷');
+  return (lang==='en' ? 'You are '+m(into)+' m into '+m(LEN_CM)+' m' : '已展 '+m(into)+' 米，全长 '+m(LEN_CM)+' 米')+' · '+hint;
+}
 function syncLoc(){
-  loc.style.display=showLoc?'block':'none';
+  $('mapwrap').classList.toggle('hidden',!showLoc);
   if(!showLoc) return;
+  $('where').textContent=mapText();
   const w=loc.clientWidth;
   if(mode==='fold'){ locBox.style.left='0px'; locBox.style.width=w+'px'; return; }
   const m=railMin(), span=L-m;
@@ -1141,6 +1176,17 @@ function dropPt(e){ pts.delete(e.pointerId); if(pts.size<2) pinch0=null; }
 addEventListener('pointerup',dropPt,true);
 addEventListener('pointercancel',dropPt,true);
 
+// --- a step along the scroll: the arrow buttons and the arrow keys ---------
+// Left is further into the painting (a handscroll unrolls leftward), right is
+// back toward the start. Half a window each press, eased by the loop.
+function step(dir){
+  if(VERT || mode==='fold') return;
+  const from = target!==null ? target : x0;
+  target = Math.max(railMin(), Math.min(Math.max(0,L-visW()), from + dir*visW()*0.5));
+  vel=0;
+}
+$('arL').addEventListener('click',()=>step(-1));
+$('arR').addEventListener('click',()=>step(1));
 // --- locator ---------------------------------------------------------------
 let scrub=false;
 function seek(cx){
@@ -1869,11 +1915,25 @@ function applyLang(){
   L.title=t(nxt==='zh'?'uiZh':nxt==='en'?'uiEn':'uiIco');
   L.setAttribute('aria-label',L.title);
   // the chevron IS the label; the translated string becomes its tooltip
-  const bk=$('back'), bkt = bk.getAttribute('href')==='feed.html' ? (lang==='en'?'Return to the feed':'返回题跋') : t('back');
+  const bk=$('back'), toFeed = bk.getAttribute('href')==='feed.html';
+  const bkt = toFeed ? (lang==='en'?'Return to the feed':'返回题跋') : t('back');
   bk.title=bkt; bk.setAttribute('aria-label',bkt);
-  // pictograms are wordless; the one caption left follows the last language read
-  const cap=$('title');
-  cap.textContent = t('title');
+  bk.querySelector('.bk').textContent = toFeed ? (lang==='en'?'题跋 The colophons':'题跋')
+                                               : (lang==='en'?'画匣 The Case':'画匣');
+  // the name in the header: the Chinese title, then who and when beneath it
+  const cap=$('title'); cap.textContent='';
+  const zh=document.createElement('span'); zh.className='zh';
+  const sub=document.createElement('span'); sub.className='sub';
+  if(window.PAINTING){
+    zh.textContent=PAINTING.zh;
+    sub.textContent = lang==='en'
+      ? [PAINTING.en, PAINTING.artist.en + (PAINTING.dates?', '+PAINTING.dates:'')].join(' · ')
+      : [PAINTING.artist.zh, PAINTING.dynasty.zh, PAINTING.dates].filter(Boolean).join(' · ');
+  } else {
+    zh.textContent='千里江山图';
+    sub.textContent = lang==='en' ? 'A Thousand Li of Rivers and Mountains · Wang Ximeng' : '王希孟 · 北宋';
+  }
+  cap.appendChild(zh); cap.appendChild(sub);
   // The collection line is always built and hidden by CSS unless the caption is
   // at the foot. Building it only when topbar is on would miss a rotation:
   // measure() sets that class on resize, and applyLang does not run again.
@@ -1891,7 +1951,8 @@ function applyLang(){
     $('title').title = PAINTING.source + (PAINTING.licence? ' · '+PAINTING.licence : '');
     const c=$('credit'); if(c) c.remove();
   }
-  iconise(document.querySelector('.persp[data-t="loc"] .lb'),'loc',t('loc'));
+  const lp=document.querySelector('.persp[data-t="loc"]');
+  iconise(lp.querySelector('.lb'),'loc',t('loc')); lp.classList.toggle('on',showLoc);
   iconise(document.querySelector('.persp[data-t="marks"] .lb'),'marks',t('marks'));
   const rp=document.querySelector('.persp[data-t="roads"]');
   iconise(rp.querySelector('.lb'),'roads',t('roads'));
@@ -1968,8 +2029,9 @@ win.addEventListener('click',e=>{
 addEventListener('keydown',e=>{
   if(e.key==='p'||e.key==='P'){ const el=document.querySelector('.persp[data-t="shots"]'); if(el) el.click(); }
   if(e.key==='['){ stepShot(-1); } else if(e.key===']'){ stepShot(1); }
-  if(shotOn!==null && (e.key==='ArrowRight'||e.key==='ArrowLeft')){
-    e.preventDefault(); stepShot(e.key==='ArrowRight'?1:-1);
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+    if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    e.preventDefault(); step(e.key==='ArrowLeft'?-1:1);
   }
   if(e.key==='Escape'){ if(shotOn!==null) closeShot();
                         else if($('editor').classList.contains('on')) closeEditor();
@@ -1995,6 +2057,7 @@ joinTiba();
 if(wanted || /\/feed\.html/.test(document.referrer)){
   const b=$('back'); b.href='feed.html';
   b.title=lang==='en'?'Return to the feed':'返回题跋'; b.setAttribute('aria-label',b.title);
+  b.querySelector('.bk').textContent = lang==='en'?'题跋 The colophons':'题跋';
 }
 revealWanted();
 // The circle is other people writing while you read. Polling is the honest

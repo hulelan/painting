@@ -1,6 +1,6 @@
 # Zoom stops
 
-The right-hand panel (`#panel` → `#track`) is a number line of how much silk is in the window. Arrival is **Pane** (展卷): one roughly square window, full painting height, horizontal travel. **Whole** (全卷) folds the scroll into stacked bands (`#fold`). **Wide** (通幅) stretches the window to the viewport. **Detail** (細看) exists only after the user has framed a region (marquee) or pinched/ctrl-wheeled; it is the `custom` stop.
+The right-hand panel (`#panel` → `#track`) is a number line of how much silk is in the window. Arrival is **Pane** (展卷): a window about an arm's length of scroll wide (≈90 cm, from the register's `cm`/`inches`), full painting height, horizontal travel. **Whole** (全卷) folds the scroll into stacked bands (`#fold`). **Wide** (通幅) stretches the window to the viewport. **Detail** (細看) exists only after the user has framed a region (marquee) or pinched/ctrl-wheeled; it is the `custom` stop.
 
 ## Sub-features
 
@@ -29,7 +29,7 @@ Preconditions: launch + doctor passed; `control open /` already done; still in p
 
 - **Wide / 通幅**
   - Command: `.cursor/skills/verify-painting/bin/control click '#track .stop[data-k="wide"]'`
-  - Observable: `mode` `"wide"`; `deskDisplay` `"block"`; `foldDisplay` `"none"`; `bodyClasses` includes `topbar`; `#window` width is near the viewport (not the square pane). Capture `zoom-wide`.
+  - Observable: `mode` `"wide"`; `deskDisplay` `"block"`; `foldDisplay` `"none"`; `#window` width is near the viewport (wider than the pane). Capture `zoom-wide`.
 
 - **Back to Pane / 展卷**
   - Command: `.cursor/skills/verify-painting/bin/control click '#track .stop[data-k="pane"]'`
@@ -48,5 +48,5 @@ Preconditions: launch + doctor passed; `control open /` already done; still in p
 
 - Pictogram default replaces `.stop .lb` text with SVG (`iconise`); assert `data-k` and class `on`, not English/Chinese innerText.
 - Detail is absent until `customUsed`. A recipe that clicks `#track .stop[data-k="custom"]` on a cold load is skipped, not failed.
-- Wide and narrow viewports also set `body.topbar` (`innerWidth<=760`). Control uses 1400×900 so topbar on pane means something else went wrong.
+- The controls live in the bar under the map (`#under #bar #panel`) in every mode and at every width; there is no top bar any more.
 - `setMode('fold')` is what the click handler calls — do not invoke it from `eval`.
