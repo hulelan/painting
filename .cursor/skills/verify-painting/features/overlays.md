@@ -4,7 +4,7 @@ The Perspectives list under `#hPersp` layers extra drawings on the silk. Three t
 
 ## Sub-features
 
-- Locator: on by default. The map (`#mapwrap`: labels, `#where` readout, `#loc`) sits under the stage; `.persp[data-t="loc"]` toggles `showLoc`, which toggles class `hidden` (visibility) on `#mapwrap`. `#loc img` is `assets/nav/strip.jpg` for qianli and the painting's own `strip` otherwise; `#locBox` width tracks `visW()/SCROLL.w`. Drag on `#loc` seeks (`seek()`). `#arL`/`#arR` and the ← → keys step half a window.
+- Locator: on by default. The map (`#mapwrap`: `#dist`, the metres from the start of the painting to the middle of the window, over `#locBox`; then `#loc`) sits under the stage; there are no 卷首 / 卷尾 labels; `.persp[data-t="loc"]` toggles `showLoc`, which toggles class `hidden` (visibility) on `#mapwrap`. `#loc img` is `assets/nav/strip.jpg` for qianli and the painting's own `strip` otherwise; `#locBox` width tracks `visW()/SCROLL.w`. Drag on `#loc` seeks (`seek()`). `#arL`/`#arR` and the ← → keys step half a window.
 - Roads: off by default. `.persp[data-t="roads"]` toggles `showRoads` only if `ROADS.length` (22 paths in this checkout). `#roads` SVG becomes `display:block`. Paths light via `drawIn()` when their x-range meets the window (`?roads=all` shows every path immediately).
 - Noticed: `.persp[data-t="notes"]` toggles `showNotes` if `NOTES.length` (4 published items). Boxes are `.nt`. At Pane Z=1, `noteWeight()` is 0 so boxes stay hidden and `#zhint` may read `放大即見所書` (or the English string). Zoom in or open `/?notes=all` to see them.
 - Also in the DOM, not this feature’s proof: `write` (`#editor`), `read` (`#script.on`), `log` (`#log.on`). No `data-t="marks"` node.

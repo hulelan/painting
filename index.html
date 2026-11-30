@@ -99,12 +99,10 @@ body[class*="bg-"] .sect h2,
 body[class*="bg-"] .stop .lb,
 body[class*="bg-"] .persp,
 body[class*="bg-"] #title,
-body[class*="bg-"] #lang,
 body[class*="bg-"] #back{color:var(--th-muted)}
 body[class*="bg-"] .stop:hover .lb,
 body[class*="bg-"] .stop.on .lb,
 body[class*="bg-"] .persp:hover,
-body[class*="bg-"] #lang:hover,
 body[class*="bg-"] #back:hover{color:var(--th-ink)}
 body[class*="bg-"] .stop .dot{background:var(--th-bg2);border-color:var(--th-accent)}
 body[class*="bg-"] .stop.on .dot{background:var(--th-accent);box-shadow:none}
@@ -369,9 +367,12 @@ body.icons #shotCount{display:none}
   background:linear-gradient(0deg,rgba(10,8,6,.96) 70%,transparent)}
 #mapwrap{display:flex;flex-direction:column;gap:5px;max-width:100%}
 #mapwrap.hidden{visibility:hidden}
-#maprow{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.5px;
-  color:#9c9178;white-space:nowrap}
-#maprow #where{color:#d9caa4;overflow:hidden;text-overflow:ellipsis}
+/* Above the strip there is one thing: the metres from the start of the painting
+   to the middle of the window, over the box and moving with it. The 卷首 / 卷尾
+   labels went; the number growing leftward says which way the scroll runs. */
+#maprow{position:relative;height:15px;font-size:12px;white-space:nowrap}
+#maprow #dist{position:absolute;left:0;top:0;transform:translateX(-50%);color:#d9caa4;
+  font-variant-numeric:tabular-nums;letter-spacing:.3px}
 #loc{position:relative;line-height:0;border:1px solid rgba(217,180,90,.24);cursor:pointer;
   background:#0e0c0a;touch-action:none;overflow:hidden}   /* clips locBox's scrim */
 #loc img{display:block;width:100%;height:100%;pointer-events:none}
@@ -419,16 +420,13 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
 #hdr{position:fixed;left:0;right:0;top:0;z-index:17;display:flex;align-items:center;
   justify-content:space-between;gap:10px 18px;padding:10px 16px;min-height:56px;
   background:linear-gradient(180deg,rgba(10,8,6,.96),rgba(10,8,6,.80) 80%,transparent)}
-#lang,#back{font-size:12px;letter-spacing:2px;color:#a39a82;cursor:pointer;
+#back{font-size:12px;letter-spacing:2px;color:#a39a82;cursor:pointer;
   border:1px solid var(--line);padding:0 11px;height:34px;text-decoration:none;white-space:nowrap;
   display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:0 0 auto;
   transition:color .3s, border-color .3s}
-#lang:hover,#back:hover{color:#efe3c6;border-color:rgba(217,180,90,.5)}
+#back:hover{color:#efe3c6;border-color:rgba(217,180,90,.5)}
 #back{letter-spacing:1px;border-color:transparent;padding-left:0}
 #back .chev{font-size:17px;line-height:1}
-/* third stop on the toggle: the button becomes a picture of pictures */
-#lang.asIcon{width:36px;padding:0;letter-spacing:0}
-#lang.asIcon .ico{display:block;width:14px;height:14px}
 #title{flex:1 1 auto;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;
   justify-content:center;gap:2px 14px;text-align:center;pointer-events:none}
 #title .zh{font-size:20px;letter-spacing:.12em;color:#efe3c6;font-weight:500;white-space:nowrap}
@@ -440,7 +438,7 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
   #under{padding-left:10px;padding-right:10px}
   #hdr{padding:8px 10px;gap:6px 10px;min-height:50px}
   #title .zh{font-size:17px}
-  #title .sub{font-size:11px}
+  #title .sub{font-size:11px;white-space:normal}   /* two lines rather than an ellipsis */
   #back .bk{display:none}
 }
 
@@ -472,7 +470,7 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
 
 <div id="under">
 <div id="mapwrap">
-  <div id="maprow"><span class="end">卷尾 end</span><span id="where"></span><span class="start">卷首 start</span></div>
+  <div id="maprow"><span id="dist"></span></div>
   <div id="loc"><img src="assets/nav/strip.jpg" alt=""><div id="locBox"></div></div>
 </div>
 <div id="bar">
@@ -498,9 +496,8 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
 </div>
 
 <header id="hdr">
-  <a id="back" href="cabinet.html" title="Return to Cabinet" aria-label="Return to Cabinet"><span class="chev">&lsaquo;</span><span class="bk"></span></a>
+  <a id="back" href="cabinet.html" title="The Case" aria-label="The Case"><span class="chev">&lsaquo;</span><span class="bk"></span></a>
   <div id="title"></div>
-  <div id="lang">中</div>
 </header>
 
 <div id="shotbar">
@@ -528,12 +525,12 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
      its data files are still ten minutes stale -- which is how the Whole view
      kept painting the wrong scroll after the fix had shipped. The build stamp
      makes each deploy a new URL. tools/stamp_build.py rewrites it. -->
-<script>window.BUILD='4aaa675';</script>
-<link rel="preload" as="script" href="assets/data/paintings.js?b=4aaa675">
-<link rel="preload" as="script" href="assets/scroll/manifest.js?b=4aaa675">
-<link rel="preload" as="script" href="assets/data/roads.js?b=4aaa675">
+<script>window.BUILD='24e1f7f';</script>
+<link rel="preload" as="script" href="assets/data/paintings.js?b=24e1f7f">
+<link rel="preload" as="script" href="assets/scroll/manifest.js?b=24e1f7f">
+<link rel="preload" as="script" href="assets/data/roads.js?b=24e1f7f">
 <link rel="preload" as="image" href="assets/scroll/tiles/tile-20.jpg">
-<script src="assets/data/paintings.js?b=4aaa675"></script>
+<script src="assets/data/paintings.js?b=24e1f7f"></script>
 <script>
 /* Which scroll. ?p=<slug> picks one from the register; the annotation files
    are per-painting, so they are written in here rather than fixed in the page.
@@ -598,38 +595,32 @@ const desk=$('desk'), win=$('window'), rail=$('rail'), rollL=$('rollL'), rollR=$
 const I18N={
   en:{zoom:'Zoom', persp:'Perspectives', whole:'Whole', pane:'Pane', detail:'Detail',
       wide:'Wide', loc:'Locator', marks:'Things', roads:'Roads', write:'Write', tiba:'Colophons', shots:'Photographs', lang:'中',
-      save:'save', del:'delete', withdraw:'withdraw', send:'send', cancel:'close', back:'Return to Cabinet',
+      save:'save', del:'delete', withdraw:'withdraw', send:'send', cancel:'close', back:'The Case',
       writeTail:'write after', markSpot:'write on the painting', invite:'copy invite', sign:'sign as', saveFile:'save file',
       placeholder:'what you would write after looking', feed:'all colophons',
-      uiZh:'中文', uiEn:'English', uiIco:'pictograms — no words',
+
       hidden:'hidden — click the painting to find them', found:'you found',
       title:(window.PAINTING? PAINTING.en+' · '+PAINTING.artist.en+' · '+PAINTING.dynasty.en
                              : 'A Thousand Li of Rivers and Mountains · Wang Ximeng · Northern Song'),
       seg:(i,n)=> i===0?'1 · opening' : i===n-1? n+' · end' : String(i+1)},
   zh:{zoom:'缩放', persp:'视角', whole:'全卷', pane:'展卷', detail:'细看',
       wide:'通幅', loc:'卷影', marks:'物', roads:'道路', write:'题', tiba:'题跋', shots:'照片', lang:'EN',
-      save:'存', del:'删', withdraw:'撤', send:'送呈', cancel:'罢', back:'返回画匣',
+      save:'存', del:'删', withdraw:'撤', send:'送呈', cancel:'罢', back:'画匣',
       writeTail:'题于卷後', markSpot:'题于画上', invite:'复制邀链', sign:'署名', saveFile:'存档',
       placeholder:'观後所题', feed:'全部题跋',
-      uiZh:'中文', uiEn:'English', uiIco:'图示 —— 不用文字',
+
       hidden:'已隐藏 —— 点画面自己找', found:'你找到了',
       title:(window.PAINTING? PAINTING.zh+'　'+PAINTING.artist.zh+'　'+PAINTING.dynasty.zh
                              : '千里江山图　王希孟　北宋'),
       seg:(i,n)=> i===0?'一（起首）' : i===n-1? String(n)+'（卷末）' : String(i+1)}
 };
-// The toggle has three stops, not two: 中 → EN → pictograms → 中.
-// `ui` is the stop; `lang` is the language the words are in. Pictograms keep
-// whichever language you last read, so the tooltips still make sense, and the
-// few words the mode can't replace (the scroll's own name) stay in Chinese.
-const UI_NEXT={zh:'en', en:'ico', ico:'zh'};
-// Words are the default arrival, in English, so the panel explains itself
-// without a help page. The cabinet writes ccp_lang too, so a visitor who chose
-// 中 there arrives here in Chinese. Pictograms are a stop on the toggle, not
-// the start.
-let ui=/[?&]icons=1/.test(location.search) ? 'ico'
-      : (localStorage.getItem('ccp_ui')||localStorage.getItem('ccp_lang')||'en');
-if(!UI_NEXT[ui]) ui='en';
-let lang = ui==='ico' ? (localStorage.getItem('ccp_lang')||'en') : ui;
+// The panel speaks in pictograms, always; the 中 / EN stops are gone. `lang`
+// only decides the words the pictures can't replace (tooltips, toasts, the
+// colophon editor). The cabinet writes ccp_lang, so a visitor who chose 中
+// there reads those few words in Chinese; everyone else in English. The title
+// in the header carries both languages whatever `lang` is.
+const ui='ico';
+let lang = localStorage.getItem('ccp_lang')==='zh' ? 'zh' : 'en';
 const t=k=>I18N[lang][k];
 
 let mode='pane', showLoc=true, showMarks=false, showRoads=false, customUsed=false;
@@ -847,7 +838,6 @@ function layoutFold(){
     const bgW=(L/seg)*rowW;
     d.style.backgroundSize=bgW+'px '+(bgW*PH/L)+'px';
     d.style.backgroundPosition=(-(a/seg)*rowW)+'px 0px';
-    d.innerHTML='<span class="seg">'+t('seg')(i,N)+'</span>';
     d.addEventListener('click',ev=>{
       const r=d.getBoundingClientRect();
       setMode('pane');
@@ -919,25 +909,24 @@ function renderKept(sE){
   keptEl.style.left=(kept.x*sE+TX)+'px'; keptEl.style.top=(kept.y*sE+TY)+'px';
   keptEl.style.width=(kept.w*sE)+'px';   keptEl.style.height=(kept.h*sE)+'px';
 }
-function mapText(){
+// metres from the start of the painting (its right end) to the middle of the window
+function metresIn(){
   if(!LEN_CM) return '';
-  const cmPx=LEN_CM/L;
-  const into=Math.max(0,Math.min(LEN_CM,(CR-x0)*cmPx));
-  const m=v=>(v/100).toFixed(1).replace(/\.0$/,'');
-  if(x0<0) return lang==='en' ? 'Past the painting · the mounting silk' : '已出画幅 · 卷後裱绫';
-  const hint = x0<=1 ? (lang==='en'?'卷末 the end · → rolls back':'卷末 · → 卷回')
-                     : (lang==='en'?'向左展卷 unroll leftward':'向左展卷');
-  return (lang==='en' ? 'You are '+m(into)+' m into '+m(LEN_CM)+' m' : '已展 '+m(into)+' 米，全长 '+m(LEN_CM)+' 米')+' · '+hint;
+  const mid=CR-(x0+visW()/2), cm=Math.max(0,Math.min(LEN_CM,mid*LEN_CM/L));
+  return (cm/100).toFixed(1)+' m';
 }
 function syncLoc(){
   $('mapwrap').classList.toggle('hidden',!showLoc);
   if(!showLoc) return;
-  $('where').textContent=mapText();
-  const w=loc.clientWidth;
-  if(mode==='fold'){ locBox.style.left='0px'; locBox.style.width=w+'px'; return; }
+  const w=loc.clientWidth, dist=$('dist');
+  if(mode==='fold'){ locBox.style.left='0px'; locBox.style.width=w+'px'; dist.textContent=''; return; }
   const m=railMin(), span=L-m;
   const a=((x0-m)/span)*w, b=(visW()/span)*w;
-  locBox.style.left=Math.max(0,Math.min(w-b,a))+'px';
+  const left=Math.max(0,Math.min(w-b,a));
+  locBox.style.left=left+'px';
+  dist.textContent=metresIn();
+  // over the middle of the box, held inside the strip at either end
+  dist.style.left=Math.max(24,Math.min(w-24,left+b/2))+'px';
   locBox.style.width=Math.max(3,b)+'px';
 }
 
@@ -1907,31 +1896,24 @@ function applyLang(){
   document.body.classList.toggle('icons', ICONS_ON);
   document.documentElement.lang = lang==='en'?'en':'zh-Hans';
   $('hZoom').textContent=t('zoom'); $('hPersp').textContent=t('persp');
-  // the button shows the stop you'd land on next, which is how it read before
-  const nxt=UI_NEXT[ui], L=$('lang');
-  L.classList.toggle('asIcon', nxt==='ico');
-  if(nxt==='ico') L.innerHTML=ico('ui');
-  else L.textContent = nxt==='en' ? 'EN' : '中';
-  L.title=t(nxt==='zh'?'uiZh':nxt==='en'?'uiEn':'uiIco');
-  L.setAttribute('aria-label',L.title);
   // the chevron IS the label; the translated string becomes its tooltip
   const bk=$('back'), toFeed = bk.getAttribute('href')==='feed.html';
   const bkt = toFeed ? (lang==='en'?'Return to the feed':'返回题跋') : t('back');
   bk.title=bkt; bk.setAttribute('aria-label',bkt);
   bk.querySelector('.bk').textContent = toFeed ? (lang==='en'?'题跋 The colophons':'题跋')
                                                : (lang==='en'?'画匣 The Case':'画匣');
-  // the name in the header: the Chinese title, then who and when beneath it
+  // the name in the header: the Chinese title, then the English title and
+  // the painter in both languages beneath it, whatever `lang` is
   const cap=$('title'); cap.textContent='';
   const zh=document.createElement('span'); zh.className='zh';
   const sub=document.createElement('span'); sub.className='sub';
   if(window.PAINTING){
     zh.textContent=PAINTING.zh;
-    sub.textContent = lang==='en'
-      ? [PAINTING.en, PAINTING.artist.en + (PAINTING.dates?', '+PAINTING.dates:'')].join(' · ')
-      : [PAINTING.artist.zh, PAINTING.dynasty.zh, PAINTING.dates].filter(Boolean).join(' · ');
+    sub.textContent = [PAINTING.en, PAINTING.artist.zh+' '+PAINTING.artist.en,
+                       PAINTING.dynasty.zh+' '+PAINTING.dynasty.en].join(' · ');
   } else {
     zh.textContent='千里江山图';
-    sub.textContent = lang==='en' ? 'A Thousand Li of Rivers and Mountains · Wang Ximeng' : '王希孟 · 北宋';
+    sub.textContent = 'A Thousand Li of Rivers and Mountains · 王希孟 Wang Ximeng · 北宋 Northern Song';
   }
   cap.appendChild(zh); cap.appendChild(sub);
   // The collection line is always built and hidden by CSS unless the caption is
@@ -1958,7 +1940,7 @@ function applyLang(){
   iconise(rp.querySelector('.lb'),'roads',t('roads'));
   rp.classList.toggle('off', ROADS.length===0);
   rp.classList.toggle('on', showRoads && ROADS.length>0);
-  rp.title = ROADS.length? '' : 'no roads traced yet — use trace.html';
+  rp.title = ROADS.length? '' : 'no roads traced yet';
   const sp=document.querySelector('.persp[data-t="shots"]');
   paintShotToggle();
   sp.classList.toggle('off', SHOTS.length===0);
@@ -1974,16 +1956,10 @@ function applyLang(){
   ed.querySelector('.no').textContent=t('cancel');
   ed.querySelector('.eb').placeholder=t('placeholder');
   buildScript();
-  document.title = window.PAINTING ? (lang==='en'?PAINTING.en:PAINTING.zh)
-                  : (lang==='en'?'A Thousand Li of Rivers and Mountains':'千里江山图');
+  document.title = window.PAINTING ? PAINTING.zh+' · '+PAINTING.en
+                  : '千里江山图 · A Thousand Li of Rivers and Mountains';
   buildTrack(); if(mode==='fold') layoutFold();
 }
-$('lang').addEventListener('click',()=>{
-  ui=UI_NEXT[ui];
-  if(ui!=='ico'){ lang=ui; localStorage.setItem('ccp_lang',lang); }
-  localStorage.setItem('ccp_ui',ui);
-  applyLang();
-});
 // A tap on the window, in this order: a photograph in collage mode, the spot
 // being placed, a colophon (a dot on the painting or a block on the silk), or
 // blank silk, which starts a new one. A drag is not a tap. The marquee path
