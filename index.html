@@ -106,11 +106,6 @@ body[class*="bg-"] .persp:hover,
 body[class*="bg-"] #back:hover{color:var(--th-ink)}
 body[class*="bg-"] .stop .dot{background:var(--th-bg2);border-color:var(--th-accent)}
 body[class*="bg-"] .stop.on .dot{background:var(--th-accent);box-shadow:none}
-body[class*="bg-"] #card{background:var(--th-bg2);border-color:var(--th-line);
-  box-shadow:0 8px 26px var(--th-shadow)}
-body[class*="bg-"] #card .k{color:var(--th-ink)}
-body[class*="bg-"] #card .n{color:var(--th-muted)}
-body[class*="bg-"] #card .c{color:var(--th-muted)}
 body[class*="bg-"] #loc{background:var(--th-bg2);border-color:var(--th-line)}
 body[class*="bg-"] #hdr{background:linear-gradient(180deg,var(--th-bg),transparent)}
 body[class*="bg-"] #under{background:linear-gradient(0deg,var(--th-bg) 70%,transparent)}
@@ -118,7 +113,6 @@ body[class*="bg-"] #locBox{border-color:var(--th-accent);
   box-shadow:0 0 0 9999px rgba(120,104,78,.22)}
 body[class*="bg-"] #bleed{background:var(--th-bg)}
 body[class*="bg-"] #dlabel{color:var(--th-ink);text-shadow:0 0 12px var(--th-bg)}
-body[class*="bg-"] .mk{border-color:var(--th-accent);box-shadow:none}
 body[class*="bg-"] #roads .case{stroke:rgba(255,255,255,.65)}
 body[class*="bg-"] #roads .line{stroke:#3b3428}
 body[class*="bg-"] #fold .row{border-color:var(--th-line);
@@ -309,20 +303,6 @@ body.icons #shotCount{display:none}
   box-shadow:0 0 14px rgba(217,180,90,.16), inset 0 0 18px rgba(217,180,90,.07);
   transition:border-color .3s}
   font-size:11px;letter-spacing:1px;color:#f0e2bb;text-shadow:0 1px 4px #000,0 0 10px #000}
-.mk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
-  border:1px solid rgba(233,209,150,.5);pointer-events:auto;cursor:pointer;
-  box-shadow:0 0 12px rgba(217,180,90,.25), inset 0 0 10px rgba(217,180,90,.13);
-  transition:transform .3s ease, border-color .3s ease}
-.mk:hover{transform:scale(1.35);border-color:rgba(247,231,190,.95)}
-
-#card{position:absolute;z-index:12;max-width:210px;padding:9px 12px;
-  background:rgba(18,15,11,.94);border:1px solid rgba(217,180,90,.45);
-  box-shadow:0 8px 30px rgba(0,0,0,.7);opacity:0;pointer-events:none;
-  transition:opacity .45s ease, transform .45s ease;transform:translateY(5px)}
-#card.on{opacity:1;transform:translateY(0)}
-#card .k{font-size:13px;letter-spacing:3px;color:#f0e6cd;margin-bottom:3px}
-#card .n{font-size:12px;line-height:1.45;color:#9d917a}
-#card .c{font-size:10px;letter-spacing:2px;color:#6b6151;margin-top:5px;text-transform:uppercase}
 
 /* roads: white over a dark casing so the line survives both silk and shadow.
    non-scaling-stroke keeps it a constant screen width at every zoom. */
@@ -525,12 +505,12 @@ body.vert #under #mapwrap, body.vert #arrows{display:none}
      its data files are still ten minutes stale -- which is how the Whole view
      kept painting the wrong scroll after the fix had shipped. The build stamp
      makes each deploy a new URL. tools/stamp_build.py rewrites it. -->
-<script>window.BUILD='24e1f7f';</script>
-<link rel="preload" as="script" href="assets/data/paintings.js?b=24e1f7f">
-<link rel="preload" as="script" href="assets/scroll/manifest.js?b=24e1f7f">
-<link rel="preload" as="script" href="assets/data/roads.js?b=24e1f7f">
+<script>window.BUILD='d632f73';</script>
+<link rel="preload" as="script" href="assets/data/paintings.js?b=d632f73">
+<link rel="preload" as="script" href="assets/scroll/manifest.js?b=d632f73">
+<link rel="preload" as="script" href="assets/data/roads.js?b=d632f73">
 <link rel="preload" as="image" href="assets/scroll/tiles/tile-20.jpg">
-<script src="assets/data/paintings.js?b=24e1f7f"></script>
+<script src="assets/data/paintings.js?b=d632f73"></script>
 <script>
 /* Which scroll. ?p=<slug> picks one from the register; the annotation files
    are per-painting, so they are written in here rather than fixed in the page.
@@ -594,22 +574,20 @@ const desk=$('desk'), win=$('window'), rail=$('rail'), rollL=$('rollL'), rollR=$
 
 const I18N={
   en:{zoom:'Zoom', persp:'Perspectives', whole:'Whole', pane:'Pane', detail:'Detail',
-      wide:'Wide', loc:'Locator', marks:'Things', roads:'Roads', write:'Write', tiba:'Colophons', shots:'Photographs', lang:'中',
+      wide:'Wide', loc:'Locator', roads:'Roads', write:'Write', tiba:'Colophons', shots:'Photographs',
       save:'save', del:'delete', withdraw:'withdraw', send:'send', cancel:'close', back:'The Case',
       writeTail:'write after', markSpot:'write on the painting', invite:'copy invite', sign:'sign as', saveFile:'save file',
       placeholder:'what you would write after looking', feed:'all colophons',
 
-      hidden:'hidden — click the painting to find them', found:'you found',
       title:(window.PAINTING? PAINTING.en+' · '+PAINTING.artist.en+' · '+PAINTING.dynasty.en
                              : 'A Thousand Li of Rivers and Mountains · Wang Ximeng · Northern Song'),
       seg:(i,n)=> i===0?'1 · opening' : i===n-1? n+' · end' : String(i+1)},
   zh:{zoom:'缩放', persp:'视角', whole:'全卷', pane:'展卷', detail:'细看',
-      wide:'通幅', loc:'卷影', marks:'物', roads:'道路', write:'题', tiba:'题跋', shots:'照片', lang:'EN',
+      wide:'通幅', loc:'卷影', roads:'道路', write:'题', tiba:'题跋', shots:'照片',
       save:'存', del:'删', withdraw:'撤', send:'送呈', cancel:'罢', back:'画匣',
       writeTail:'题于卷後', markSpot:'题于画上', invite:'复制邀链', sign:'署名', saveFile:'存档',
       placeholder:'观後所题', feed:'全部题跋',
 
-      hidden:'已隐藏 —— 点画面自己找', found:'你找到了',
       title:(window.PAINTING? PAINTING.zh+'　'+PAINTING.artist.zh+'　'+PAINTING.dynasty.zh
                              : '千里江山图　王希孟　北宋'),
       seg:(i,n)=> i===0?'一（起首）' : i===n-1? String(n)+'（卷末）' : String(i+1)}
@@ -623,30 +601,14 @@ const ui='ico';
 let lang = localStorage.getItem('ccp_lang')==='zh' ? 'zh' : 'en';
 const t=k=>I18N[lang][k];
 
-let mode='pane', showLoc=true, showMarks=false, showRoads=false, customUsed=false;
+let mode='pane', showLoc=true, showRoads=false, customUsed=false;
 // the painting's real length, so the map can say how far in you are
 const LEN_CM = (window.PAINTING && (PAINTING.cm ? PAINTING.cm[0] : PAINTING.inches ? PAINTING.inches[0]*2.54 : 0)) || 0;
 const ARM_CM = 90;                           // what the window shows at arrival, roughly an arm's length
 // the map is the same strip the Whole view folds; qianli keeps its lighter one
 if(window.PAINTING && PAINTING.strip && PAINTING.slug!=='qianli') loc.querySelector('img').src=PAINTING.strip;
 const ROADS=(window.ROADS&&window.ROADS.paths)||[];
-// things.js -- 207 objects catalogued by a model -- is no longer loaded. Two
-// independent annotation passes agreed with it on barely half the contested
-// items, because a bare coordinate does not identify a subject at 5-30px. The
-// file is still in the repo and in history; it is simply not something to show
-// a visitor as if it were known. What is shown is what a person looked at and
-// wrote down.
-const THINGS=[];
 const SLUG=(window.PAINTING&&PAINTING.slug)||'qianli';
-const ITEMS = THINGS;   // empty: the raw detections were the census, and it did not hold up
-const TYPE={
-  en:{building:'Building',pavilion:'Pavilion',temple:'Temple',pagoda:'Pagoda',bridge:'Bridge',
-      boat:'Boat',figure:'Figure',watermill:'Watermill',jetty:'Jetty',fence:'Enclosure',
-      animal:'Animal',other:'Detail'},
-  zh:{building:'屋舍',pavilion:'楼阁',temple:'寺',pagoda:'塔',bridge:'桥',
-      boat:'舟',figure:'人',watermill:'水磨',jetty:'埠',fence:'垣',
-      animal:'兽',other:'细节'}
-};
 let apH=0, apW=0, scale=1, Z=1, x0=0, y0=0, vel=0, panning=false, target=null;
 let core=0, thick=0, TX=0, TY=0, kept=null, lastCustom=null;
 
@@ -868,40 +830,9 @@ function render(){
     const f=Math.max(0,Math.min(1,x0/Math.max(1,L-visW())));
     sheen.style.setProperty('--sheenX',(12+f*76).toFixed(1)+'%');
     win.classList.toggle('zoomed', Z>1.03);
-    renderMarks(sE); drawTiba(sE); renderShots(); renderKept(sE);
+    drawTiba(sE); renderShots(); renderKept(sE);
   }
   syncLoc(); syncTrack();
-}
-const markEls=ITEMS.map(d=>{
-  const el=document.createElement('div'); el.className='mk';
-  el.addEventListener('pointerdown',ev=>ev.stopPropagation());
-  el.addEventListener('click',ev=>{ ev.stopPropagation(); revealThing(d,true); });
-  marksEl.appendChild(el); return el;
-});
-const card=document.createElement('div'); card.id='card'; win.appendChild(card);
-let cardT=null;
-function revealThing(d,known){
-  const sE=scale*Z;
-  const label=(TYPE[lang]&&TYPE[lang][d.type])||TYPE[lang].other;
-  card.innerHTML='<div class="k">'+label+'</div>'+
-    (d.note?'<div class="n">'+d.note+'</div>':'')+
-    (known?'':'<div class="c">'+t('found')+'</div>');
-  let cx=d.x*sE+TX+16, cy=d.y*sE+TY-10;
-  cx=Math.max(8,Math.min(apW-224,cx)); cy=Math.max(8,Math.min(apH-90,cy));
-  card.style.left=cx+'px'; card.style.top=cy+'px';
-  card.classList.add('on');
-  clearTimeout(cardT); cardT=setTimeout(()=>card.classList.remove('on'), known?4200:5200);
-}
-function renderMarks(sE){
-  // the layer carries both; it hides only when neither wants it
-  marksEl.style.display=showMarks&&mode!=='fold' ? 'block' : 'none';
-  if(!showMarks||mode==='fold'){ markEls.forEach(e=>e.style.display='none'); return; }
-  for(let i=0;i<ITEMS.length;i++){
-    const d=ITEMS[i], el=markEls[i];
-    const sx=d.x*sE+TX, sy=d.y*sE+TY;
-    if(sx<-30||sx>apW+30||sy<-30||sy>apH+30){ el.style.display='none'; continue; }
-    el.style.display='block'; el.style.left=sx+'px'; el.style.top=sy+'px';
-  }
 }
 function renderKept(sE){
   if(!kept){ keptEl.style.display='none'; return; }
@@ -1065,15 +996,7 @@ function winUp(){
     }
     return;
   }
-  if(w<26||h<26){
-    if(!showMarks && ITEMS.length && w<6 && h<6){      // a tap, not a scrub: go hunting
-      const sE0=scale*Z, cx=(lf-TX)/sE0, cy=(tp-TY)/sE0;
-      let best=null,bd=1e9;
-      for(const d of ITEMS){ const q=Math.hypot(d.x-cx,d.y-cy); if(q<bd){bd=q;best=d;} }
-      if(best && bd < 46/(scale*Z)) revealThing(best,false);
-    }
-    return;
-  }
+  if(w<26||h<26) return;                        // a tap or a scrub, not a selection
   const sE=scale*Z;
   const sel={x:x0+lf/sE, y:y0+tp/sE, w:w/sE, h:h/sE};
   const PAD=1.38;                                   // keep context around the selection
@@ -1193,7 +1116,6 @@ document.querySelectorAll('.persp').forEach(el=>{
   el.addEventListener('click',()=>{
     const k=el.dataset.t;
     if(k==='loc'){ showLoc=!showLoc; el.classList.toggle('on',showLoc); layoutFold(); }
-    if(k==='marks'){ showMarks=!showMarks; el.classList.toggle('on',showMarks); }
     if(k==='roads'){ if(!ROADS.length) return; showRoads=!showRoads; el.classList.toggle('on',showRoads); }
     if(k==='write'){ setWriting(!writing); return; }
     if(k==='tiba'){ $('script').classList.toggle('on'); buildScript(); render(); return; }
@@ -1212,16 +1134,12 @@ document.querySelectorAll('.persp').forEach(el=>{
 let ICONS_ON = ui==='ico';
 const ICO={
   // the toggle's own label when the next stop is pictograms: four plain shapes
-  ui:'<rect x="2.5" y="2.5" width="8" height="8"/><rect class="f" x="13.5" y="2.5" width="8" height="8"/>'+
-     '<circle cx="6.5" cy="17.5" r="4"/><path d="M17.5 13 L21.5 21.5 L13.5 21.5 Z"/>',
   fold:'<rect class="f" x="3" y="3" width="18" height="3"/><rect class="f" x="3" y="8.5" width="18" height="3"/>'+
        '<rect class="f" x="3" y="14" width="18" height="3"/><rect class="f" x="3" y="19.5" width="18" height="3"/>',
   wide:'<rect class="f" x="1" y="9.5" width="22" height="5"/>',
   pane:'<rect class="f" x="6" y="4" width="12" height="16"/>',
   custom:'<rect x="3" y="3" width="18" height="18" stroke-dasharray="3 2.4"/><rect class="f" x="9" y="9" width="6" height="6"/>',
   loc:'<rect x="1.5" y="8.5" width="21" height="7"/><rect class="f" x="5" y="8.5" width="5" height="7"/>',
-  marks:'<circle cx="7" cy="9" r="2.2"/><circle cx="16" cy="7" r="2.2"/>'+
-        '<circle cx="11" cy="17" r="2.2"/><circle cx="19.5" cy="15" r="2.2"/>',
   roads:'<path d="M2 17 L6 12 L10 14 L14 8 L18 10 L22 6" stroke-width="2"/>',
   // a frame with a lens: the photographs
   // off: a camera. marks: the camera with its dot filled. laid on: sheets stacked
@@ -1935,7 +1853,6 @@ function applyLang(){
   }
   const lp=document.querySelector('.persp[data-t="loc"]');
   iconise(lp.querySelector('.lb'),'loc',t('loc')); lp.classList.toggle('on',showLoc);
-  iconise(document.querySelector('.persp[data-t="marks"] .lb'),'marks',t('marks'));
   const rp=document.querySelector('.persp[data-t="roads"]');
   iconise(rp.querySelector('.lb'),'roads',t('roads'));
   rp.classList.toggle('off', ROADS.length===0);
